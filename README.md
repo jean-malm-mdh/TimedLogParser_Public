@@ -8,7 +8,7 @@ Let us consider the following fictitious sequence of events, and walk through ho
 2026-01-01 14:35:40.179 [Kernel]        [Info] Changing kernel State: Running
 2026-01-01 14:35:40.200 [App]           [Info] Changing application State: Startup
 2026-01-01 14:35:40.352 [Configuration] [Error] Could not load settings file - Using default options as fall-back.
-2026-01-01 14:35:41:024 [TimeSync]      [Info] System time set to 12/6/2026 15:00:41
+2026-01-01 14:35:41:152 [TimeSync]      [Info] System time set to 12/6/2026 15:00:41
 2026-12-06 15:00:41.179 [App]           [Info] Changing application State: Running
 2026-12-06 15:00:41.199 [HeatSensor]    [Info] Heat: 52
 2026-12-06 15:00:42.199 [HeatSensor]    [Info] Heat: 57
@@ -45,6 +45,19 @@ Below is an example of a purely instantaneous log entry.
         "severity_priority": 2,
         "severity_name": "WARNING",
         "message": "Could not load settings file - Using default options as fall-back."
+      }
+    },
+```
+### Counter Events
+For counter events, GTE uses `ph: "C"`. Here, we have also used a symbolic value for process ID, instead of a number. The temperature is stored in the `args` block.
+```json
+    {
+      "name": "Heat",
+      "ph": "C",
+      "ts": 29291100100040,
+      "pid": "HeatSensor",
+      "args": {
+        "temperature": 52
       }
     },
 ```
